@@ -77,6 +77,7 @@ def brevo_key()      -> str: return get("brevo_key",      "BREVO_API_KEY")
 def sender_email()   -> str: return get("sender_email",   "SENDER_EMAIL")
 def sender_name()    -> str: return get("sender_name",    "SENDER_NAME")
 def groq_key()       -> str: return get("groq_key",       "GROQ_API_KEY")
+def geoapify_key()   -> str: return get("geoapify_key",   "GEOAPIFY_API_KEY")
 def telegram_token() -> str: return get("telegram_token", "TELEGRAM_BOT_TOKEN")
 
 # Initialize on import

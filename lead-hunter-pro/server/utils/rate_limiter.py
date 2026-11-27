@@ -21,6 +21,7 @@ DEFAULT_QUOTAS: Dict[str, Dict] = {
     "google_maps":     {"limit": 10000, "period": "monthly"},
     "foursquare":      {"limit": 10000, "period": "monthly"},
     "here_places":     {"limit": 1000,  "period": "daily"},
+    "geoapify":        {"limit": 3000,  "period": "daily"},
     "hunter_io":       {"limit": 25,    "period": "monthly"},
     "abstract_email":  {"limit": 100,   "period": "monthly"},
 }
@@ -47,7 +48,9 @@ class QuotaManager:
             self._state_file = state_file
         
         # Ensure data directory exists
-        os.makedirs(os.path.dirname(self._state_file), exist_ok=True)
+        state_dir = os.path.dirname(self._state_file)
+        if state_dir:
+            os.makedirs(state_dir, exist_ok=True)
         
         self._lock: threading.Lock = threading.Lock()
         self._quotas: Dict[str, Dict] = {}
